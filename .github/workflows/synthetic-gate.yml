@@ -1,0 +1,22 @@
+name: Caspian synthetic gate test
+
+on:
+  push:
+    branches: [develop]
+  pull_request:
+    branches: [prod]
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    name: Caspian checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Verify synthetic readiness marker
+        run: grep -Fxq 'AUTO-05 positive fixture' .caspian-fixtures/release-positive.txt
