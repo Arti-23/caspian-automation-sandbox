@@ -1,0 +1,16 @@
+name: Caspian synthetic gate test
+on:
+  push:
+    branches: [develop]
+  pull_request:
+    branches: [prod]
+permissions:
+  contents: read
+jobs:
+  checks:
+    name: Caspian checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Fail intentionally for protection test
+        run: exit 1
